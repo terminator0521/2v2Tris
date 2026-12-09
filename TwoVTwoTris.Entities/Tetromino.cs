@@ -93,6 +93,7 @@ namespace TwoVTwoTris.Entities
             // if false, not i piece, if true, i piece
             bool pieceType = (piece[0].X == piece[1].X && piece[1].X == piece[2].X && piece[2].X == piece[3].X) || (piece[0].Y == piece[1].Y && piece[1].Y == piece[2].Y && piece[2].Y == piece[3].Y);
             Point2D[] prevPiece = (Point2D[])piece.Clone();
+            // kick tables of all pieces except I piece
             Point2D[][] modificationsCW = {
                 [new(0,0),new(-1,0),new(-1,1),new(0,-2),new(-1,-2)],
                 [new(0,0),new(+1,0),new(+1,-1),new(0,+2),new(1,2)],
@@ -105,6 +106,7 @@ namespace TwoVTwoTris.Entities
                 [new(0,0),new(-1,0),new(-1,-1),new(0,+2),new(-1,2)],
                 [new(0,0),new(1,0),new(1,+1),new(0,-2),new(-1,2)],
             };
+            // kick tables of I piece
             Point2D[][] modificationsCWI = {
                 [new(0,0), new(-2,0), new(+1,0), new(-2,-1), new(+1,+2)], // 0->R
                 [new(0,0), new(-1,0), new(+2,0), new(-1,+2), new(+2,-1)], // R->2
