@@ -77,8 +77,39 @@ namespace TwoVTwoTris.Entities
             //order from 0 - 2 for pieces under this list.
             //3x3 share the same kick tables i think so just have one array of tests for them
 
+            // kick tables of all tetriminos except I piece
+            //cw
+            [
+                [new(0,0),new(-1,0),new(-1,-1),new(0,+2),new(-1,+2)],
+                [new(0,0),new(+1,0),new(+1,+1),new(0,-2),new(1,-2)],
+                [new(0,0),new(1,0),new(+1,-1),new(0,+2),new(1,+2)],
+                [new(0,0),new(-1,0),new(-1,+1),new(0,-2),new(-1,-2)],
+            ],
+            //cc
+            [
+
+                [new(0,0),new(1,0),new(+1,+1),new(0,-2),new(1,-2)],
+                [new(0,0),new(-1,0),new(-1,-1),new(0,+2),new(-1,+2)],
+                [new(0,0),new(-1,0),new(-1,+1),new(0,-2),new(-1,-2)],
+                [new(0,0),new(1,0),new(1,-1),new(0,+2),new(-1,+2)],
+            ],
+            // kick tables of I piece
+            //cw
+            [
+                [new(0,0), new(-2,0), new(+1,0), new(-2,+1), new(+1,-2)], // 0->R
+                [new(0,0), new(-1,0), new(+2,0), new(-1,-2), new(+2,+1)], // R->2
+                [new(0,0), new(+2,0), new(-1,0), new(+2,-1), new(-1,+2)], // 2->L
+                [new(0,0), new(+1,0), new(-2,0), new(+1,+2), new(-2,-1)], // L->0
+            ],
+            //cc
+            [
+                [new(0,0), new(-1,0), new(+2,0), new(-1,-2), new(+2,+1)], // 0->L
+                [new(0,0), new(-2,0), new(+1,0), new(-2,+1), new(+1,-2)], // L->2
+                [new(0,0), new(+1,0), new(-2,0), new(+1,+2), new(-2,-1)], // 2->R
+                [new(0,0), new(+2,0), new(-1,0), new(+2,-1), new(-1,+2)], // R->0
+            ]
             //first rotation state is always unrotated rememer that
-            //also Y is fliped so + is going down
+            //also Y is fliped so + is going down 
         };
 
         static public void SetNewPiece(out Point2D[] piece, out int piecenum)
@@ -93,33 +124,6 @@ namespace TwoVTwoTris.Entities
             // if false, not i piece, if true, i piece
             bool pieceType = (piece[0].X == piece[1].X && piece[1].X == piece[2].X && piece[2].X == piece[3].X) || (piece[0].Y == piece[1].Y && piece[1].Y == piece[2].Y && piece[2].Y == piece[3].Y);
             Point2D[] prevPiece = (Point2D[])piece.Clone();
-            // kick tables of all pieces except I piece
-            Point2D[][] modificationsCW = {
-                [new(0,0),new(-1,0),new(-1,1),new(0,-2),new(-1,-2)],
-                [new(0,0),new(+1,0),new(+1,-1),new(0,+2),new(1,2)],
-                [new(0,0),new(1,0),new(+1,1),new(0,-2),new(1,-2)],
-                [new(0,0),new(-1,0),new(-1,-1),new(0,2),new(-1,+2)],
-            };
-            Point2D[][] modificationsCC = {
-                [new(0,0),new(1,0),new(+1,-1),new(0,2),new(1,2)],
-                [new(0,0),new(-1,0),new(-1,+1),new(0,-2),new(-1,-2)],
-                [new(0,0),new(-1,0),new(-1,-1),new(0,+2),new(-1,2)],
-                [new(0,0),new(1,0),new(1,+1),new(0,-2),new(-1,2)],
-            };
-            // kick tables of I piece
-            Point2D[][] modificationsCWI = {
-                [new(0,0), new(-2,0), new(+1,0), new(-2,-1), new(+1,+2)], // 0->R
-                [new(0,0), new(-1,0), new(+2,0), new(-1,+2), new(+2,-1)], // R->2
-                [new(0,0), new(+2,0), new(-1,0), new(+2,+1), new(-1,-2)], // 2->L
-                [new(0,0), new(+1,0), new(-2,0), new(+1,-2), new(-2,+1)], // L->0
-            };
-
-            Point2D[][] modificationsCCI = {
-                [new(0,0), new(-1,0), new(+2,0), new(-1,+2), new(+2,-1)], // 0->L
-                [new(0,0), new(-2,0), new(+1,0), new(-2,-1), new(+1,+2)], // L->2
-                [new(0,0), new(+1,0), new(-2,0), new(+1,-2), new(-2,+1)], // 2->R
-                [new(0,0), new(+2,0), new(-1,0), new(+2,+1), new(-1,-2)], // R->0
-            };
             int oldRotationState = rotationState;
             rotationState += rotation;
             // rotate counterclockwise
@@ -134,7 +138,7 @@ namespace TwoVTwoTris.Entities
                     for (int k = 0; k < 4; k++)
                     {
                         piece[k] += rotations[0][rotationState % 4][k];
-                        piece[k] += pieceType ? modificationsCCI[oldRotationState][j] : modificationsCC[oldRotationState][j];
+                        piece[k] += pieceType ? kicks[3][oldRotationState][j] : kicks[1][oldRotationState][j];
                         //check if it is a possible locate, addiding to checks
                         // if colliding with game object or out of bounds
                         if ((gameB[piece[k].Y, piece[k].X] == 0) && piece[k].X < gameB.GetLength(1) && piece[k].Y < gameB.Length && piece[k].X > 0)
@@ -165,7 +169,7 @@ namespace TwoVTwoTris.Entities
                     for (int k = 0; k < 4; k++)
                     {
                         piece[k] += rotations[0][rotationState % 4][k];
-                        piece[k] += pieceType ? modificationsCWI[oldRotationState][j] : modificationsCW[oldRotationState][j];
+                        piece[k] += pieceType ? kicks[2][oldRotationState][j] : kicks[0][oldRotationState][j];
                         //check if it is a possible locate, addiding to checks
                         // if colliding with game object or out of bounds
                         if ((gameB[piece[k].Y, piece[k].X] == 0) && (piece[k].X < gameB.GetLength(1) || piece[k].Y < gameB.Length))
