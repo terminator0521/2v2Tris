@@ -76,24 +76,36 @@ namespace TwoVTwoTris.Entities
         {
             //order from 0 - 2 for pieces under this list.
             //3x3 share the same kick tables i think so just have one array of tests for them
-
-            // kick tables of all tetriminos except I piece
+            
+            //TESTS ->[1,2,3,4]
+            // kick tables of o tetriminos, 2x2
             //cw
             [
-                [new(0,0),new(-1,0),new(-1,-1),new(0,+2),new(-1,+2)],
-                [new(0,0),new(+1,0),new(+1,+1),new(0,-2),new(1,-2)],
-                [new(0,0),new(1,0),new(+1,-1),new(0,+2),new(1,+2)],
-                [new(0,0),new(-1,0),new(-1,+1),new(0,-2),new(-1,-2)],
+                [new(0,0),new(0,0),new(0,0),new(0,0),new(0,0)],
+
             ],
             //cc
             [
-
-                [new(0,0),new(1,0),new(+1,+1),new(0,-2),new(1,-2)],
-                [new(0,0),new(-1,0),new(-1,-1),new(0,+2),new(-1,+2)],
-                [new(0,0),new(-1,0),new(-1,+1),new(0,-2),new(-1,-2)],
-                [new(0,0),new(1,0),new(1,-1),new(0,+2),new(-1,+2)],
+                [new(0,0),new(0,0),new(0,0),new(0,0),new(0,0)],
             ],
-            // kick tables of I piece
+
+
+            // kick tables of all tetriminos except I piece, 3x3
+            //cw
+            [
+                [new(0,0),new(-1,0),new(-1,-1),new(0,+2),new(-1,+2)], //0>R
+                [new(0,0),new(+1,0),new(+1,+1),new(0,-2),new(1,-2)], //R>2
+                [new(0,0),new(1,0),new(+1,-1),new(0,+2),new(1,+2)], //2>L
+                [new(0,0),new(-1,0),new(-1,+1),new(0,-2),new(-1,-2)], //L>0
+            ],
+            //cc
+            [
+                [new(0,0),new(1,0),new(+1,+1),new(0,-2),new(1,-2)], //R>0
+                [new(0,0),new(-1,0),new(-1,-1),new(0,+2),new(-1,+2)], //2>R
+                [new(0,0),new(-1,0),new(-1,+1),new(0,-2),new(-1,-2)], //L>2
+                [new(0,0),new(1,0),new(1,-1),new(0,+2),new(+1,+2)], //0>L
+            ],
+            // kick tables of I piece, 4x4 
             //cw
             [
                 [new(0,0), new(-2,0), new(+1,0), new(-2,+1), new(+1,-2)], // 0->R
