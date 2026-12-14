@@ -84,36 +84,42 @@ namespace TwoVTwoTris.Core
                 _dropTimeWaited = 0f;
                 for (int i = 0; i < _piecePos.Length; i++) //update every tile
                 {
+                    //fall logic
+                    {
+                        if (_piecePos[i].Y == _realGameBoard.GetLength(0) - 1) //check if piece is at lowest point of board
+                        {
+                            _pieceRotationState = 0;
+                            for (int j = 0; j < _piecePos.Length; j++)
+                            {
+                                _realGameBoard[_previousPiecePos[j].Y, _previousPiecePos[j].X] = 1;
+                            }
+                            CheckForQueuedClears();
+                            SetNewPiece();
+                            break;
+                        }
+                        else if (_realGameBoard[_piecePos[i].Y + 1, _piecePos[i].X] != 0) //place if tile below block is not empty
+                        {
+                            _pieceRotationState = 0;
+                            for (int j = i; j < _piecePos.Length; j++) //place right side tiles
+                            {
+                                _realGameBoard[_piecePos[j].Y, _piecePos[j].X] = 1;
+                            }
 
-                    if (_piecePos[i].Y == _realGameBoard.GetLength(0) - 1) //check if piece is at lowest point of board
-                    {
-                        _pieceRotationState = 0;
-                        for (int j = 0; j < _piecePos.Length; j++)
-                        {
-                            _realGameBoard[_previousPiecePos[j].Y, _previousPiecePos[j].X] = 1;
+                            for (int j = 0; j < i; j++) //place left side tiles
+                            {
+                                _realGameBoard[_piecePos[j].Y - 1, _piecePos[j].X] = 1;
+                            }
+                            CheckForQueuedClears();
+                            SetNewPiece();
+                            break;
                         }
-                        SetNewPiece();
-                        break;
-                    }
-                    else if (_realGameBoard[_piecePos[i].Y + 1, _piecePos[i].X] != 0) //place if tile below block is not empty
-                    {
-                        _pieceRotationState = 0;
-                        for (int j = i; j < _piecePos.Length; j++) //place right side tiles
+                        else
                         {
-                            _realGameBoard[_piecePos[j].Y, _piecePos[j].X] = 1;
+                            //move down
+                            _piecePos[i].Y += 1;
                         }
 
-                        for (int j = 0; j < i; j++) //place left side tiles
-                        {
-                            _realGameBoard[_piecePos[j].Y - 1, _piecePos[j].X] = 1;
-                        }
-                        SetNewPiece();
-                        break;
-                    }
-                    else
-                    {
-                        //move down
-                        _piecePos[i].Y += 1;
+
                     }
 
                 }
@@ -238,9 +244,48 @@ namespace TwoVTwoTris.Core
                 }
             }
         }
+
+        private void CheckForQueuedClears()
+        {
+            for (int i = 0; i < _realGameBoard.GetLength(0); i++)
+            {
+                bool isLineFull = true;
+                for (int j = 0; j < _realGameBoard.GetLength(1); j++)
+                {
+                    if (_realGameBoard[i, j] == 0)
+                    {
+                        isLineFull = false;
+                        break;
+                    }
+                }
+                if (isLineFull)
+                {
+                    ClearLine(ref i);
+                }
+            }
+        }
+
+        private void ClearLine(ref int line)
+        {
+            //clear the line
+            for (int i = 0; i < _realGameBoard.GetLength(1); i++)
+            {
+                _realGameBoard[line, i] = 0;
+            }
+
+            for (int i = line; i > 0; i--)
+            {
+                for (int j = 0; j < _realGameBoard.GetLength(1); j++)
+                {
+                    _realGameBoard[i, j] = _realGameBoard[i - 1, j];
+                }
+            }
+        }
+
         private void SetNewPiece()
         {
             Tetromino.SetNewPiece(out _piecePos, out _currentPieceNum);
+
         }
 
         private void UndoMove()
