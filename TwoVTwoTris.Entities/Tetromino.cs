@@ -106,7 +106,10 @@ namespace TwoVTwoTris.Entities
             ],
         };
 
+        //FOLLOW DIS PLSS
         // Indecies -> Piece type | rotation State | kick offset tests
+
+
         readonly static public Point2D[][][] kicks =
         {
             //order from 0 - 2 for pieces under this list.
