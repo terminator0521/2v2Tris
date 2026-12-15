@@ -1,4 +1,5 @@
-﻿using Raylib_cs;
+﻿using System.ComponentModel;
+using Raylib_cs;
 using TwoVTwoTris.Entities;
 using TwoVTwoTris.Input;
 using TwoVTwoTris.Lib;
@@ -241,78 +242,35 @@ namespace TwoVTwoTris.Core
         private void ApplyRotation(int rotation)
         {
             // if false, not i piece, if true, i piece
-            bool pieceType = (_currentPieceNum==1) ? true : false;
+            bool isIPiece = (_currentPieceNum==1) ? true : false;
             // log old state
-            int oldRotationState = _pieceRotationState;
-            // apply rotation
-            _pieceRotationState += rotation;
-            if (_pieceRotationState > 3 || _pieceRotationState < 0) //clamp
+            _previousPiecePos = (Point2D[])_piecePos.Clone();
+            // apply trial rotation
+            int newRotationState = _pieceRotationState + rotation;
+            if (newRotationState > 3 || newRotationState < 0) //clamp
             {
-                _pieceRotationState = (_pieceRotationState + 4) % 4;
+                newRotationState = (newRotationState + 4) % 4;
             }
+            int checks = 0;
             // rotate counterclockwise
-            // if (rotation < 0)
-            // {
-            //     // kick table checks 
-            //     int checks = 0;
-
-            //     // iterate through each test
-            //     for (int j = 0; j < 5; j++)
-            //     {
-                    
-            //         // iterate through each square of the tetrimino
-            //         for (int k = 0; k < 4; k++)
-            //         {
-            //             // apply rotation then apply kick table to rotation
-            //             _piecePos[k] -= Tetromino.rotations[_currentPieceNum - 1][_pieceRotationState][k];
-            //             _piecePos[k] -= pieceType ? Tetromino.kicks[2][_pieceRotationState][j] : Tetromino.kicks[1][_pieceRotationState][j];
-            //             //check if it is a possible locate, addiding to checks
-            //             // if WITHIN bounds
-            //             if (_piecePos[k].X < _realGameBoard.GetLength(1) && _piecePos[k].Y < _realGameBoard.GetLength(0) && _piecePos[k].X >= 0 && _piecePos[k].Y >= 0)
-            //             {
-            //                 // if NOT colliding with game object
-            //                 if (_realGameBoard[_piecePos[k].Y,_piecePos[k].X] == 0){
-            //                     // if NOT colliding with game object and WITHIN bounds
-            //                     System.Console.WriteLine("Check");
-            //                     checks++;
-            //                 }
-            //             }
-            //         }
-            //         if (checks == 4)
-            //         {
-            //             break;
-            //         }
-            //         else
-            //         {
-            //             _pieceRotationState = oldRotationState;
-            //             checks = 0;
-            //             UndoMove();
-            //         }
-            //     }
-            // }
-            // rotate clockwise
-            if (rotation > 0)
+            if (rotation < 0)
             {
-                int checks = 0;
-
-                // iterate through each test
+                //for each kick table
                 for (int j = 0; j < 5; j++)
                 {
-                    // iterate through each square of the tetrimino
+                    // rotate piece through changing pos of each tile
                     for (int k = 0; k < 4; k++)
                     {
-                        _piecePos[k] += Tetromino.rotations[_currentPieceNum-1][_pieceRotationState][k];
-                        System.Console.WriteLine(oldRotationState);
-                        System.Console.WriteLine(j);
-                        //_piecePos[k] += pieceType ? Tetromino.kicks[2][oldRotationState][j] : Tetromino.kicks[1][oldRotationState][j];
-                        //check if it is a possible locate, addiding to checks
+                        _piecePos[k] -= Tetromino.rotations[_currentPieceNum-1][newRotationState][k];
+                        _piecePos[k] -= isIPiece ? Tetromino.kicks[5][_pieceRotationState][j]: Tetromino.kicks[3][_pieceRotationState][j];
+                        // check if it is a possible locate, addiding to checks
                         // if out of bounds
-                        if (_piecePos[k].X < _realGameBoard.GetLength(1) && _piecePos[k].Y < _realGameBoard.GetLength(0) && _piecePos[k].X > 0 && _piecePos[k].Y>0)
+                        if (_piecePos[k].X < _realGameBoard.GetLength(1) && _piecePos[k].Y < _realGameBoard.GetLength(0) && _piecePos[k].X >= 0 && _piecePos[k].Y >= 0)
                         {
                             // if colliding with game object
                             if (_realGameBoard[_piecePos[k].Y,_piecePos[k].X] == 0){
                                 checks++;
-                                //System.Console.WriteLine("YESSSSSS");
+                                System.Console.WriteLine(k);
                             }
                         }
                         
@@ -320,12 +278,52 @@ namespace TwoVTwoTris.Core
                     // end of checking all squares
                     if (checks == 4)
                     {
+                        _pieceRotationState=newRotationState;
                         break;
                     }
                     else
                     {
                         //System.Console.WriteLine("HELP ME");
-                        _pieceRotationState = oldRotationState;
+                        checks = 0;
+                        UndoMove();
+                    }
+                }
+
+            }
+            // rotate clockwise
+            else if (rotation > 0)
+            {
+
+                //for each kick table
+                for (int j = 0; j < 5; j++)
+                {
+                    // rotate piece through changing pos of each tile
+                    for (int k = 0; k < 4; k++)
+                    {
+                        _piecePos[k] += Tetromino.rotations[_currentPieceNum-1][newRotationState][k];
+                        // for some reason, kicks[1][3][1] succeeds, glitching piece out HELP
+                        System.Console.WriteLine(j);
+                        _piecePos[k] +=  isIPiece ? Tetromino.kicks[4][_pieceRotationState][j]: Tetromino.kicks[2][_pieceRotationState][j];
+                        // if out of bounds
+                        if (_piecePos[k].X < _realGameBoard.GetLength(1) && _piecePos[k].Y < _realGameBoard.GetLength(0) && _piecePos[k].X >= 0 && _piecePos[k].Y >= 0)
+                        {
+                            // if colliding with game object
+                            if (_realGameBoard[_piecePos[k].Y,_piecePos[k].X] == 0){
+                                checks++;
+                                System.Console.WriteLine(k);
+                            }
+                        }
+                        
+                    }
+                    // end of checking all squares
+                    if (checks == 4)
+                    {
+                        _pieceRotationState=newRotationState;
+                        break;
+                    }
+                    else
+                    {
+                        //System.Console.WriteLine("HELP ME");
                         checks = 0;
                         UndoMove();
                     }
