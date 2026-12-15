@@ -16,13 +16,13 @@ namespace TwoVTwoTris.Core
 
         private enum PieceNum
         {
-            I = 0,
-            O = 1,
-            J = 2,
-            L = 3,
-            S = 4,
-            Z = 5,
-            T = 6,
+            I = 1,
+            O = 2,
+            J = 3,
+            L = 4,
+            S = 5,
+            Z = 6,
+            T = 7,
 
         }
         private int _currentPieceNum = 0;
@@ -216,27 +216,123 @@ namespace TwoVTwoTris.Core
             }
         }
 
+        // private void ApplyRotation(int rotation)
+        // {
+        //     _pieceRotationState += rotation; //change rotation
+
+        //     if (_pieceRotationState > 3 || _pieceRotationState < 0) //clamp
+        //     {
+        //         _pieceRotationState = (_pieceRotationState + 4) % 4;
+        //     }
+        //     Point2D[] newPiecePos = (Point2D[])_piecePos.Clone(); //create a copy for new positions
+
+        //     for (int i = 0; i < _piecePos.Length; i++)
+        //     {
+        //         if (rotation < 0)
+        //         {
+        //             _piecePos[i] -= Tetromino.rotations[_currentPieceNum][((_pieceRotationState + 1) + 4) % 4][i];
+        //         }
+        //         else if (rotation > 0)
+        //         {
+        //             _piecePos[i] += Tetromino.rotations[_currentPieceNum][_pieceRotationState % 4][i];
+        //         }
+        //     }
+        // }
         private void ApplyRotation(int rotation)
         {
-            _pieceRotationState += rotation; //change rotation
-
+            // if false, not i piece, if true, i piece
+            bool pieceType = (_currentPieceNum==1) ? true : false;
+            // log old state
+            int oldRotationState = _pieceRotationState;
+            // apply rotation
+            _pieceRotationState += rotation;
             if (_pieceRotationState > 3 || _pieceRotationState < 0) //clamp
             {
                 _pieceRotationState = (_pieceRotationState + 4) % 4;
             }
-            Point2D[] newPiecePos = (Point2D[])_piecePos.Clone(); //create a copy for new positions
+            // rotate counterclockwise
+            // if (rotation < 0)
+            // {
+            //     // kick table checks 
+            //     int checks = 0;
 
-            for (int i = 0; i < _piecePos.Length; i++)
+            //     // iterate through each test
+            //     for (int j = 0; j < 5; j++)
+            //     {
+                    
+            //         // iterate through each square of the tetrimino
+            //         for (int k = 0; k < 4; k++)
+            //         {
+            //             // apply rotation then apply kick table to rotation
+            //             _piecePos[k] -= Tetromino.rotations[_currentPieceNum - 1][_pieceRotationState][k];
+            //             _piecePos[k] -= pieceType ? Tetromino.kicks[2][_pieceRotationState][j] : Tetromino.kicks[1][_pieceRotationState][j];
+            //             //check if it is a possible locate, addiding to checks
+            //             // if WITHIN bounds
+            //             if (_piecePos[k].X < _realGameBoard.GetLength(1) && _piecePos[k].Y < _realGameBoard.GetLength(0) && _piecePos[k].X >= 0 && _piecePos[k].Y >= 0)
+            //             {
+            //                 // if NOT colliding with game object
+            //                 if (_realGameBoard[_piecePos[k].Y,_piecePos[k].X] == 0){
+            //                     // if NOT colliding with game object and WITHIN bounds
+            //                     System.Console.WriteLine("Check");
+            //                     checks++;
+            //                 }
+            //             }
+            //         }
+            //         if (checks == 4)
+            //         {
+            //             break;
+            //         }
+            //         else
+            //         {
+            //             _pieceRotationState = oldRotationState;
+            //             checks = 0;
+            //             UndoMove();
+            //         }
+            //     }
+            // }
+            // rotate clockwise
+            if (rotation > 0)
             {
-                if (rotation < 0)
+                int checks = 0;
+
+                // iterate through each test
+                for (int j = 0; j < 5; j++)
                 {
-                    _piecePos[i] -= Tetromino.rotations[_currentPieceNum][((_pieceRotationState + 1) + 4) % 4][i];
+                    // iterate through each square of the tetrimino
+                    for (int k = 0; k < 4; k++)
+                    {
+                        _piecePos[k] += Tetromino.rotations[_currentPieceNum-1][_pieceRotationState][k];
+                        System.Console.WriteLine(oldRotationState);
+                        System.Console.WriteLine(j);
+                        //_piecePos[k] += pieceType ? Tetromino.kicks[2][oldRotationState][j] : Tetromino.kicks[1][oldRotationState][j];
+                        //check if it is a possible locate, addiding to checks
+                        // if out of bounds
+                        if (_piecePos[k].X < _realGameBoard.GetLength(1) && _piecePos[k].Y < _realGameBoard.GetLength(0) && _piecePos[k].X > 0 && _piecePos[k].Y>0)
+                        {
+                            // if colliding with game object
+                            if (_realGameBoard[_piecePos[k].Y,_piecePos[k].X] == 0){
+                                checks++;
+                                //System.Console.WriteLine("YESSSSSS");
+                            }
+                        }
+                        
+                    }
+                    // end of checking all squares
+                    if (checks == 4)
+                    {
+                        break;
+                    }
+                    else
+                    {
+                        //System.Console.WriteLine("HELP ME");
+                        _pieceRotationState = oldRotationState;
+                        checks = 0;
+                        UndoMove();
+                    }
                 }
-                else if (rotation > 0)
-                {
-                    _piecePos[i] += Tetromino.rotations[_currentPieceNum][_pieceRotationState % 4][i];
-                }
+
             }
+
         }
         private void SetNewPiece()
         {
