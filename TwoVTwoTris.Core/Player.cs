@@ -299,7 +299,6 @@ namespace TwoVTwoTris.Core
                     for (int k = 0; k < 4; k++)
                     {
                         _piecePos[k] += Tetromino.rotations[_currentPieceNum-1][newRotationState][k];
-                        // for some reason, kicks[1][3][1] succeeds, glitching piece out HELP
                         _piecePos[k] +=  isIPiece ? Tetromino.kicks[2][_pieceRotationState][j]: Tetromino.kicks[1][_pieceRotationState][j];
                         // if out of bounds
                         if (_piecePos[k].X < _realGameBoard.GetLength(1) && _piecePos[k].Y < _realGameBoard.GetLength(0) && _piecePos[k].X >= 0 && _piecePos[k].Y >= 0)
