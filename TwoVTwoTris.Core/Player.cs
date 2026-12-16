@@ -261,7 +261,7 @@ namespace TwoVTwoTris.Core
                     // rotate piece through changing pos of each tile
                     for (int k = 0; k < 4; k++)
                     {
-                        _piecePos[k] -= Tetromino.rotations[_currentPieceNum-1][newRotationState][k];
+                        _piecePos[k] -= Tetromino.rotations[_currentPieceNum-1][_pieceRotationState][k];
                         _piecePos[k] -= isIPiece ? Tetromino.kicks[5][_pieceRotationState][j]: Tetromino.kicks[3][_pieceRotationState][j];
                         // check if it is a possible locate, addiding to checks
                         // if out of bounds
@@ -270,7 +270,6 @@ namespace TwoVTwoTris.Core
                             // if colliding with game object
                             if (_realGameBoard[_piecePos[k].Y,_piecePos[k].X] == 0){
                                 checks++;
-                                System.Console.WriteLine(k);
                             }
                         }
                         
@@ -283,7 +282,6 @@ namespace TwoVTwoTris.Core
                     }
                     else
                     {
-                        //System.Console.WriteLine("HELP ME");
                         checks = 0;
                         UndoMove();
                     }
@@ -302,7 +300,6 @@ namespace TwoVTwoTris.Core
                     {
                         _piecePos[k] += Tetromino.rotations[_currentPieceNum-1][newRotationState][k];
                         // for some reason, kicks[1][3][1] succeeds, glitching piece out HELP
-                        System.Console.WriteLine(j);
                         _piecePos[k] +=  isIPiece ? Tetromino.kicks[4][_pieceRotationState][j]: Tetromino.kicks[2][_pieceRotationState][j];
                         // if out of bounds
                         if (_piecePos[k].X < _realGameBoard.GetLength(1) && _piecePos[k].Y < _realGameBoard.GetLength(0) && _piecePos[k].X >= 0 && _piecePos[k].Y >= 0)
@@ -310,7 +307,6 @@ namespace TwoVTwoTris.Core
                             // if colliding with game object
                             if (_realGameBoard[_piecePos[k].Y,_piecePos[k].X] == 0){
                                 checks++;
-                                System.Console.WriteLine(k);
                             }
                         }
                         
@@ -323,7 +319,6 @@ namespace TwoVTwoTris.Core
                     }
                     else
                     {
-                        //System.Console.WriteLine("HELP ME");
                         checks = 0;
                         UndoMove();
                     }
