@@ -120,12 +120,14 @@ namespace TwoVTwoTris.Entities
             //cw
             [
                 [new(0,0),new(0,0),new(0,0),new(0,0),new(0,0)],
-
-            ],
-            //cc
-            [
+                [new(0,0),new(0,0),new(0,0),new(0,0),new(0,0)],
+                [new(0,0),new(0,0),new(0,0),new(0,0),new(0,0)],
                 [new(0,0),new(0,0),new(0,0),new(0,0),new(0,0)],
             ],
+            //cc
+            // [
+            //     [new(0,0),new(0,0),new(0,0),new(0,0),new(0,0)],
+            // ],
 
 
             // kick tables of all tetriminos except I piece, 3x3
@@ -133,16 +135,16 @@ namespace TwoVTwoTris.Entities
             [
                 [new(0,0),new(-1,0),new(-1,-1),new(0,+2),new(-1,+2)], //0>R
                 [new(0,0),new(+1,0),new(+1,+1),new(0,-2),new(1,-2)], //R>2
-                [new(0,0),new(1,0),new(+1,-1),new(0,+2),new(1,+2)], //2>L
+                [new(0,0),new(+1,0),new(+1,-1),new(0,+2),new(1,+2)], //2>L
                 [new(0,0),new(-1,0),new(-1,+1),new(0,-2),new(-1,-2)], //L>0
             ],
             //cc
-            [
-                [new(0,0),new(1,0),new(+1,+1),new(0,-2),new(1,-2)], //R>0
-                [new(0,0),new(-1,0),new(-1,-1),new(0,+2),new(-1,+2)], //2>R
-                [new(0,0),new(-1,0),new(-1,+1),new(0,-2),new(-1,-2)], //L>2
-                [new(0,0),new(1,0),new(1,-1),new(0,+2),new(+1,+2)], //0>L
-            ],
+            // [
+            //     [new(0,0),new(1,0),new(+1,+1),new(0,-2),new(1,-2)], //R>0
+            //     [new(0,0),new(-1,0),new(-1,-1),new(0,+2),new(-1,+2)], //2>R
+            //     [new(0,0),new(-1,0),new(-1,+1),new(0,-2),new(-1,-2)], //L>2
+            //     [new(0,0),new(1,0),new(1,-1),new(0,+2),new(+1,+2)], //0>L
+            // ],
             // kick tables of I piece, 4x4 
             //cw
             [
@@ -152,12 +154,12 @@ namespace TwoVTwoTris.Entities
                 [new(0,0), new(+1,0), new(-2,0), new(+1,+2), new(-2,-1)], // L->0
             ],
             //cc
-            [
-                [new(0,0), new(-1,0), new(+2,0), new(-1,-2), new(+2,+1)], // 0->L
-                [new(0,0), new(-2,0), new(+1,0), new(-2,+1), new(+1,-2)], // L->2
-                [new(0,0), new(+1,0), new(-2,0), new(+1,+2), new(-2,-1)], // 2->R
-                [new(0,0), new(+2,0), new(-1,0), new(+2,-1), new(-1,+2)], // R->0
-            ]
+            // [
+            //     [new(0,0), new(-1,0), new(+2,0), new(-1,-2), new(+2,+1)], // 0->L
+            //     [new(0,0), new(-2,0), new(+1,0), new(-2,+1), new(+1,-2)], // L->2
+            //     [new(0,0), new(+1,0), new(-2,0), new(+1,+2), new(-2,-1)], // 2->R
+            //     [new(0,0), new(+2,0), new(-1,0), new(+2,-1), new(-1,+2)], // R->0
+            // ]
             //first rotation state is always unrotated rememer that
             //also Y is fliped so + is going down 
         };
