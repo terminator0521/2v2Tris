@@ -1,8 +1,10 @@
 <Solution>
   <Project Path="Raygui-cs/Raygui-cs.csproj" />
+  <Project Path="TwoVTwoTris.Client/TwoVTwoTris.Client.csproj" Id="6ce5995e-5156-448f-8621-c32ff56d5917" />
   <Project Path="TwoVTwoTris.Core/TwoVTwoTris.Core.csproj" />
   <Project Path="TwoVTwoTris.Desktop/TwoVTwoTris.Desktop.csproj" />
   <Project Path="TwoVTwoTris.Entities/TwoVTwoTris.Entities.csproj" Id="05f715d3-262e-49b1-b3a2-49c8851fdc11" />
   <Project Path="TwoVTwoTris.Input/TwoVTwoTris.Input.csproj" />
   <Project Path="TwoVTwoTris.Lib/TwoVTwoTris.Lib.csproj" />
+  <Project Path="TwoVTwoTris.Server/TwoVTwoTris.Server.csproj" Id="0aa006c2-bf21-45fd-892e-e0fd491f347c" />
 </Solution>

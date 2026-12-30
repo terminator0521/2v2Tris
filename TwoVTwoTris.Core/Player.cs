@@ -168,7 +168,19 @@ namespace TwoVTwoTris.Core
         }
         public void GetInputs()
         {
+            //set prev piece
             _previousPiecePos = (Point2D[])_piecePos.Clone();
+
+            //check for player input dependent changes
+            if (Raylib.GetKeyPressed() != (int)KeyboardKey.Null)
+            {
+                Console.WriteLine("hi");
+            }
+            else
+            {
+                return;
+            }
+
             //right left movement
 
             if (Raylib.IsKeyPressed(KeyboardKey.Right))
@@ -291,6 +303,12 @@ namespace TwoVTwoTris.Core
         private void UndoMove()
         {
             _piecePos = (Point2D[])_previousPiecePos.Clone();
+        }
+
+        //send updates to server
+        private void UpdateToServer()
+        {
+
         }
 
     }
