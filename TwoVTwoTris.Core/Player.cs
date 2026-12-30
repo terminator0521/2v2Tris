@@ -32,7 +32,7 @@ namespace TwoVTwoTris.Core
 
 
         //internal game board matrix
-        private int[,] _realGameBoard =
+        private byte[,] _realGameBoard =
         {
             { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
             { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
@@ -60,7 +60,7 @@ namespace TwoVTwoTris.Core
         };
 
         //player perceieved gameboard
-        internal int[,] currentGameBoard;
+        internal byte[,] currentGameBoard;
 
         // 0 is empty
         // 9 is garbage
@@ -73,7 +73,7 @@ namespace TwoVTwoTris.Core
             Tetromino.SetNewPiece(out _piecePos, out _currentPieceNum);
             Tetromino.SetNewPiece(out _previousPiecePos, out _currentPieceNum);
             //clone gameboard
-            currentGameBoard = (int[,])_realGameBoard.Clone();
+            currentGameBoard = (byte[,])_realGameBoard.Clone();
         }
 
         internal void Update()
@@ -128,7 +128,7 @@ namespace TwoVTwoTris.Core
             {
                 _dropTimeWaited += Raylib.GetFrameTime();
             }
-            currentGameBoard = (int[,])_realGameBoard.Clone();
+            currentGameBoard = (byte[,])_realGameBoard.Clone();
 
             //update percieved box
 
