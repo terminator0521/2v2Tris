@@ -1,8 +1,8 @@
+using System.Security.Cryptography;
 using TwoVTwoTris.Lib;
 
 namespace TwoVTwoTris.Entities
 {
-
 
     static public class Tetromino
     {
@@ -161,7 +161,7 @@ namespace TwoVTwoTris.Entities
 
         static public void SetNewPiece(out Point2D[] piece, out int piecenum)
         {
-            int i = 6;
+            int i = 0;
             piece = (Point2D[])_origin[i].Clone();
             piecenum = i;
         }

@@ -1,10 +1,10 @@
 ﻿using Riptide;
 
-namespace TwoVTwoTris.Client
+namespace TwoVTwoTris.MultiplayerClient
 {
     public class GameClient
     {
-        internal Riptide.Client client { get; private set; }
+        internal Client Client { get; private set; }
 
         GameClient()
         {

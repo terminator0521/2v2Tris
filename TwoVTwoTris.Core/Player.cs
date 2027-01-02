@@ -297,7 +297,6 @@ namespace TwoVTwoTris.Core
         private void SetNewPiece()
         {
             Tetromino.SetNewPiece(out _piecePos, out _currentPieceNum);
-
         }
 
         private void UndoMove()

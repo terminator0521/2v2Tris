@@ -1,4 +1,5 @@
 ﻿using Raylib_cs;
+using System.Security.Cryptography;
 using TwoVTwoTris.Input;
 
 namespace TwoVTwoTris.Core.Scenes
@@ -9,7 +10,6 @@ namespace TwoVTwoTris.Core.Scenes
         Player _player;
         private int _tileSize = 30;
         IInputManager[] i;
-
 
         internal FreeplayModeScene()
         {
